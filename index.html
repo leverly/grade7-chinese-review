@@ -59,7 +59,7 @@ footer .wrap{border-top:1px solid var(--rule);padding:18px 0 24px;color:var(--no
 .allLink:hover{transform:translate(-50%,-3px)}
 /* Directory */
 .sheet{padding:26px 0 32px;max-width:1420px;scroll-margin-top:0}
-#catalog{min-height:calc(100svh - var(--mast))}
+body[data-view=atlas]>footer{display:none}
 .catalogHead{margin-bottom:21px}.catalogHead h1{margin-top:3px}
 #summaryTotals,.metric{display:flex;align-items:center;color:var(--lake);font-weight:630;gap:8px;font-size:14px}
 #summaryTotals{gap:20px}#summaryTotals .metric i{display:none}.metric small{color:inherit}
@@ -1486,8 +1486,8 @@ function trackCard(m,st){
  const start=next===items[0],review=!!(runPrefs.at||sequence.some(stepDone)||isDraft(next))
  const written=items.filter(it=>it.type==='q')
  const full=st.last&&m===0
- const label=full?'查看全部考点':done?'重看本章':active?(review?'接着复习':'开始集中冲刺'):'从这里开始'
- const action=full?"go('catalog')":active?'advanceRush()':'fromDesk('+m+')'
+ const label=done?'重看本章':active?(review?'接着复习':'开始集中冲刺'):'从这里开始'
+ const action=active?'advanceRush()':'fromDesk('+m+')'
  const title=full?'五个板块已练完':start?questions[m]:topics[next.i].label
  let desc=full?'24 个考点已完成，可以回看方法和作答。':start?openers[m]:next.type==='focus'?topics[next.i].clue:stepTypes[next.type]+' · '+next.label
  if(next.key==='essay'){
@@ -1522,8 +1522,8 @@ function cover(){
  </svg>
  <div class="landmarks">${tracks.map(b=>station(b,m,true)).join('')}</div>
  <section id="note" aria-live="polite">${trackCard(m,st)}</section>
- ${button(I('list',20)+' 全部 '+whole.length+' 个考点 '+I('chevron-down',16),"go('catalog')",'allLink')}
- </section>${catalogView()}`
+ ${button(I('list',20)+' 全部 '+whole.length+' 个考点 '+chev,"go('catalog')",'allLink')}
+ </section>`
 }
 function catalogView(){
  return `<section id="catalog" class="sheet">
@@ -1642,7 +1642,7 @@ function render(){
  if(hash!==route){try{history.replaceState(null,'','#'+route)}catch{}}
  let [p,x,y]=route.split('/'),n=Number(x),html=''
  $('helpBox')?.close()
- document.body.dataset.view=['module','backup','about'].includes(p)?'directory':['q','focus','play','audit','learn','demo'].includes(p)?'study':'atlas'
+ document.body.dataset.view=['catalog','module','backup','about'].includes(p)?'directory':['q','focus','play','audit','learn','demo'].includes(p)?'study':'atlas'
  if(p!=='play')hold=''
  if(sprintMode()&&lessonAt()&&sequence.includes(lessonAt())&&runPrefs.at!==route){runPrefs.at=route;save()}
  if(p==='q'&&Object.hasOwn(Q,x)){
@@ -1656,7 +1656,8 @@ function render(){
   pos=queue.indexOf(x)
   header();redraw();scrollTo(0,0);return
  }
- if(p==='module')html=directory(mods[n]?n:tracks[0].m,y)
+ if(p==='catalog')html=catalogView()
+ else if(p==='module')html=directory(mods[n]?n:tracks[0].m,y)
  else if(p==='focus'&&topics[n]&&lessonAt())html=focusPage(n)
  else if(p==='play'&&/^[0-4]$/.test(x)&&/^\d$/.test(y)&&stages[n][y]){startPlay(stages[n][y]);html=board()}
  else if(p==='audit'&&/^[0-4]$/.test(x))html=audit(n)
@@ -1671,7 +1672,6 @@ function render(){
  if(p==='home')catalogSearch=''
  if(p==='module'&&/^(unit|work)[0-9]+$/.test(y))$(y)?.scrollIntoView({block:'start'})
  else if(p==='module'&&y==='game')app.querySelector('.unit[open]')?.scrollIntoView({block:'start'})
- if(p==='catalog')$('catalog').scrollIntoView({block:'start'})
  if(p==='about'&&x==='past')$('papers')?.scrollIntoView({block:'start'})
 }
 document.body.insertAdjacentHTML('beforeend',helpView())
