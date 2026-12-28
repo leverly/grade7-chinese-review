@@ -16,13 +16,9 @@ h2{font-size:25px}
 h3{font-size:20px}
 small,.small{font-size:13px;color:var(--muted)}
 .wrap{width:min(1160px,91%);margin:auto}
-.row,.between,.btn,.link,.brand,.nav{display:flex;align-items:center;gap:10px}
+.row,.between,.btn,.link,.brand{display:flex;align-items:center;gap:10px}
 .between{justify-content:space-between}
 .flex{flex-wrap:wrap}
-.nav{gap:34px;height:75px}
-.nav button{font-weight:500;height:100%;position:relative}
-.nav .sel{color:var(--blue);font-weight:700}
-.sel:after{content:'';position:absolute;bottom:0;height:3px;background:var(--blue);width:100%;left:0;border-radius:5px}
 header{background:#ffffff;border-bottom:1px solid var(--line)}
 .brand{font-size:23px;letter-spacing:1.7px}
 .stamp{background:var(--blue);color:#fff;border-radius:9px;padding:7px;display:grid;place-items:center;transform:rotate(-4deg)}
@@ -31,7 +27,6 @@ header{background:#ffffff;border-bottom:1px solid var(--line)}
 .link:hover{text-decoration:underline}
 .save{font-size:13px;color:var(--green);gap:6px}
 .save i{background:var(--green);border-radius:50%;width:6px;height:6px}
-.nav sup{margin-left:3px}
 main{padding:28px 0 15px}
 .eyebrow{color:var(--blue);font-size:14px;font-weight:650;letter-spacing:2px;display:flex;align-items:center;gap:12px}
 .eyebrow:before{content:'';width:26px;height:2px;background:currentColor}
@@ -114,22 +109,6 @@ textarea.essay{min-height:340px;line-height:2}
 .refs a{margin:10px 0}
 .refs p{margin:8px 0 14px}
 .wraptext{white-space:pre-wrap;overflow-wrap:anywhere}
-.print{display:none}
-@media print{body{background:white;color:black}
-header,footer,main,.noPrint{display:none!important}
-.print{display:block}
-.print article:nth-of-type(2),.print article:nth-of-type(4),.print .sheet2{break-before:page}
-.print article h2{break-after:avoid;margin:12px 0 6px;font-size:15pt}
-.print article{margin:0}
-.print section h3{font-size:12pt;margin:8px 0 0}
-.print section p{margin:0 0 4px}
-@page{size:A4;margin:15mm 17mm}
-.print h3{margin:17px 0 6px}
-.print p{white-space:pre-line;margin:6px 0}
-.print section{break-inside:avoid}
-.print{font:11.5pt/1.56 var(--sans)}
-.print h2{margin:0 0 10px}
-}
 .printart{background-image:var(--art);background-size:101% auto;background-position:center;background-repeat:no-repeat;flex:none}
 .art0{--art:var(--a0)}
 .art1{--art:var(--a1)}
@@ -137,9 +116,6 @@ header,footer,main,.noPrint{display:none!important}
 .art3{--art:var(--a3)}
 .art4{--art:var(--a4)}
 .art5{--art:var(--a5)}
-.nav{gap:26px}
-.nav button:nth-child(2){color:var(--blue)}
-.nav button:nth-child(2):before{content:"✦ ";font-size:13px}
 .folio{border-radius:15px;overflow:hidden;background:#ffffff;border:1px solid #e3e9f4;box-shadow:0 4px 8px #14213e04;transition:box-shadow .2s,transform .2s}
 .folio:hover{box-shadow:0 8px 24px #1b2b491a;transform:translateY(-3px)}
 .goart{width:100%;display:block;position:relative}
@@ -235,12 +211,7 @@ blockquote{border-left:3px solid #5c6a84;padding-left:16px;margin:16px 0;color:#
 .quiz textarea.essay{min-height:52vh}
 div.clippings{padding:10px 14px;background:#ecf3ff;margin:14px 0}
 .clippings summary{cursor:pointer}
-@media print{.print .leaf{break-before:page;background:white;padding:0}
-.print .leaf:first-child{break-before:auto}
-.print .leaf .wraptext{font:12pt/1.8 var(--sans)}
-.leaf details{display:none}
-}
-.nav{gap:22px}
+
 .methods{font-size:16px}
 .methods h1{font-size:31px}
 .methods .tip{margin-top:8px}
@@ -279,9 +250,6 @@ div.clippings{padding:10px 14px;background:#ecf3ff;margin:14px 0}
 #response{scroll-margin-top:18px}
 .methodHome{margin-top:24px}
 .methodHome .tag{color:var(--green)}
-.nav{gap:clamp(10px,1.7vw,22px);white-space:nowrap;overflow:auto;min-width:0}
-.nav button{flex-shrink:0}
-.nav button:nth-child(2):not(.sel){color:inherit}
 .playback{padding:20px;border-radius:12px;background:#effbf8;margin:20px 0}
 .playback p{font:600 20px/1.85 var(--sans);margin:16px 0 0}
 .switchrow,.quoteLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -304,10 +272,6 @@ div.clippings{padding:10px 14px;background:#ecf3ff;margin:14px 0}
 .note,.qguide,.think,.quiz,.lessonCard,.library>*{min-width:0;overflow-wrap:anywhere}
 #labNote,#checkNote,#warn{margin:8px 0}
 .study .clippings{max-height:150px;overflow:auto}
-header .wrap nav.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:clamp(16px,3.6vw,50px);width:auto;margin:0;overflow:visible}
-header nav.nav>button:nth-child(n){grid-column:auto;height:100%;border:0;font-size:16px}
-header .nav button:nth-child(2):before{display:none}
-header .nav button.sel:after{width:100%;left:0;bottom:0}
 .hubTitle{margin:4px 0 22px}
 .hubTitle h1{font:800 34px/1.4 var(--sans)}
 .subjects{display:grid}
@@ -564,15 +528,10 @@ h1,h2,h3,.brand{letter-spacing:0;font-family:var(--sans);font-weight:750;color:#
 h1{font-size:32px}h2{font-size:22px}h3{font-size:19px}
 :focus-visible{outline:3px solid #1664ff;outline-offset:3px}
 header{background:white;border-bottom:1px solid #e6ecf7}
-header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:66px;padding:0}
 .brand{font-size:22px;gap:9px;letter-spacing:-.4px;white-space:nowrap;justify-self:start}
 .brand svg{transition:transform .22s ease-out}
 .brand:hover svg{transform:translate(2px,-2px)}
-header .wrap nav.nav{width:auto;gap:44px;height:74px;margin:0}
-header nav.nav>button:nth-child(n){position:relative;height:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#50617e;font-size:16px;font-weight:550;line-height:1.2;overflow:visible}
-header nav.nav>button:is(.sel,:hover):nth-child(n){color:var(--blue);font-weight:700}
-header nav.nav button.sel:after{left:7%;width:86%;border-radius:12px 12px 0 0;height:4px}
-.nav sup{position:absolute;top:13%;left:94%;padding:1px 5px;font-size:11px;border-radius:20px;color:white;background:#f34d6d}
 header .save{color:var(--muted);justify-self:end;gap:7px;padding-block:8px}
 .save svg{color:#15957c}
 header .save:hover{color:var(--blue)}
@@ -670,7 +629,6 @@ main.wrap{padding:25px 0 10px}
  @keyframes blink{50%{opacity:.35}}
 }
 /* Method pages and practice */
-header .wrap nav.nav{order:initial}
 .flight{top:auto;bottom:-1px;transform:none;max-height:none}
 .flight .pilot{transform:translate(0px,7px)}
 @media(prefers-reduced-motion:no-preference){.sky:has(.primary:is(:hover,:focus-visible)) .pilot{transform:translate(12px,0)}}
@@ -719,7 +677,6 @@ input.field:focus,textarea:focus{outline:3px solid #dfeaff;outline-offset:1px;bo
 .hubTitle h1{color:#132852}
 .hubTitle small{background:#e8f1ff;padding:5px 12px;border-radius:22px;color:#215ac7}
 @media(max-width:1100px){
- header .wrap nav.nav{gap:28px;height:68px}
  #catalog .ticket{padding:17px 11px 13px;gap:3px;min-height:106px}
  .topicArt{right:2%;width:37%}
  .routeGrid{gap:10px}
@@ -752,7 +709,7 @@ input.field:focus,textarea:focus{outline:3px solid #dfeaff;outline-offset:1px;bo
 .study .reader{scrollbar-width:thin;scrollbar-color:#b9cbeb transparent}
 .viewfinder{cursor:pointer}
 @media screen and (max-height:820px){
- header .wrap nav.nav{height:62px}
+ header .wrap{min-height:60px}
  main.wrap{padding-top:17px}
  .sky{min-height:clamp(222px,32vh,262px)}
  .takeoff{padding-block:21px}
@@ -773,7 +730,6 @@ input.field:focus,textarea:focus{outline:3px solid #dfeaff;outline-offset:1px;bo
 @media screen and (max-width:1000px){
  .wrap{width:95%}
  .brand{font-size:20px;gap:5px}
- header .wrap nav.nav{gap:18px}
  .takeoff{padding-left:22px}
  .takeoff h1{font-size:39px}
  .takeoff p{font-size:14px}
@@ -847,7 +803,7 @@ input.field:focus,textarea:focus{outline:3px solid #dfeaff;outline-offset:1px;bo
 .nextConnection p{color:#364e71;margin:3px 0}
 .game .desk>.tag{display:inline-flex;padding:4px 12px;border-radius:7px}
 
-</style></head><body><header id="head"></header><main class="wrap" id="app"></main><footer><div class="wrap between flex"><span>北京西城　七年级上册　<span class="hide">仅供个人复习使用</span></span><button onclick="go('about')">考试范围与资料来源 ↗</button></div></footer><div class="print" id="print"></div><script>
+</style></head><body><header id="head"></header><main class="wrap" id="app"></main><footer><div class="wrap between flex"><span>北京西城　七年级上册　<span class="hide">仅供个人复习使用</span></span><button onclick="go('about')">考试范围与资料来源 ↗</button></div></footer><script>
 const icons={"Film":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M7 3v18\"/><path d=\"M3 7.5h4\"/><path d=\"M3 12h18\"/><path d=\"M3 16.5h4\"/><path d=\"M17 3v18\"/><path d=\"M17 7.5h4\"/><path d=\"M17 16.5h4\"/>","Shuffle":"<path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"/>","Undo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","Lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","CalendarRange":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M3 10h18\"/><path d=\"M8 2v4\"/><path d=\"M17 14h-6\"/><path d=\"M13 18H7\"/><path d=\"M7 14h.01\"/><path d=\"M17 18h.01\"/>","PenTool":"<path d=\"M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z\"/><path d=\"m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18\"/><path d=\"m2.3 2.3 7.286 7.286\"/><circle cx=\"11\" cy=\"11\" r=\"2\"/>","ScrollText":"<path d=\"M15 12h-5\"/><path d=\"M15 8h-5\"/><path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>","BookOpenText":"<path d=\"M12 7v14\"/><path d=\"M16 12h2\"/><path d=\"M16 8h2\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/><path d=\"M6 12h2\"/><path d=\"M6 8h2\"/>","Feather":"<path d=\"M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z\"/><path d=\"M16 8 2 22\"/><path d=\"M17.5 15H9\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","BookCheck":"<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/><path d=\"m9 9.5 2 2 4-4\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","Printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>"}
 const I=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]}</svg>`
 const mods=[
@@ -1166,14 +1122,13 @@ async function importNight(file){
  }catch{msg.textContent='未完成导入。请检查文件是否为旧入口导出的夜刊 JSON，并确认允许本地存储。'}
 }
 const $=id=>document.getElementById(id),app=$('app'),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const done=id=>db[id]?.state===1, count=ids=>ids.filter(done).length,bad=()=>all.filter(id=>db[id]?.state===-1)
+const done=id=>db[id]?.state===1, count=ids=>ids.filter(done).length
 const sym=(i,s=24)=>`<span class="symbol" style="--c:${mods[i][4]}">${I(mods[i][3],s)}</span>`,arr=I('ArrowRight'),chev=I('ChevronRight',16)
 const ext=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ${I('ArrowUpRight',15)}</a>`
 const button=(label,fn,cls='btn')=>`<button class="${cls}" onclick="${fn}">${label}</button>`
 const link=(label,to)=>button(label,`go('${to}')`,'link')
 const bar=(x,n)=>`<div class="bar"><i style="width:${100*x/n}%"></i></div>`
 const title=(a,b='')=>`<div class="top">${link(I('ArrowLeft',15)+' 返回首页','home')}<h1>${a}</h1>${b?'<p>'+b+'</p>':''}</div>`
-const nav=[['home','集中冲刺'],['review','复习本']]
 
 const stages=[[],[],[],[],[]]
 function add(m,name,task,hint,reason,fields){let ix=stages[m].length;stages[m].push({m,ix,k:m+'-'+ix,name,task,hint,reason,...fields})}
@@ -1223,7 +1178,6 @@ const audits=[
 const levels=stages.flat(),log=db.press??={records:{},drafts:{}},records=log.records
 const record=t=>records[t.k]||{},passed=t=>!!record(t).pass
 const weak=t=>!!record(t).weak
-const needs=()=>levels.filter(weak)
 
 const goB=(name,target,cls='btn')=>button(name,"go('"+target+"')",cls)
 
@@ -1259,13 +1213,13 @@ function finish(){
   r.lastShot=U.text
  }
  delete r.due
- delete r.progress;U.end=true;save();header(sprintMode()?'home':'module');paint();scrollTo(0,0)
+ delete r.progress;U.end=true;save();header();paint();scrollTo(0,0)
 }
 function endBoard(){
- const back=sprintMode()?returnPath():'review'
+ const back=returnPath()
  return `<div class="box result"><h2>已完成 · ${T.name}</h2>
  ${T.m===4?'<p class="wraptext">'+esc(U.text)+'</p>':''}<p class="note">${T.reason}${T.quiz?'<br>'+T.quiz[4]:''}</p>
- <div class="row flex push">${goB(sprintMode()?'返回本考点':'回到复习本',back,'btn primary')}${button('再来一次','again()','link')}</div></div>`
+ <div class="row flex push">${goB('返回本考点',back,'btn primary')}${button('再来一次','again()','link')}</div></div>`
 }
 function fail(s){
  U.err=s;U.failed=true;let r=record(T);r.weak=true;r.misses=(r.misses||0)+1;keep();paint();$('clue').scrollIntoView({block:'nearest'})
@@ -1347,7 +1301,7 @@ function roundTwo(t){
 function board(){
  let t=T,m=t.m
  const bg=[null,null,[studyContext.b1,studyContext.b2,'白龙马驮着唐僧西行。回忆黄袍怪一段，师徒四人一度分散，唐僧被变成了猛虎。',studyContext.b4],smallStories,smallScenes][m]?.[t.ix]
- return `<div class="narrow game" style="--c:${mods[m][4]}"><div class="between top">${sprintMode()?link('← 返回目录',returnPath()):link('← 回到复习本','review')}<small>${mods[m][0]}　/　补充练习</small></div>
+ return `<div class="narrow game" style="--c:${mods[m][4]}"><div class="between top">${link('← 返回目录',returnPath())}<small>${mods[m][0]}　/　补充练习</small></div>
  ${U.end?endBoard():`<div class="box desk" id="desk"><div class="tag">${U.phase?['换句再试','独立默写','解释判断','理解故事','对照修改'][m]:['找出错误','拼出原句','选择依据','梳理顺序','改写片段'][m]}</div><h2 class="push">${t.name}</h2>
  ${bg?'<p class="storyGuide">'+bg+'</p>':''}
  ${!U.phase?'<p class="task">'+(m===1?'按顺序点字，拼出符合要求的原句。':'')+t.task+'</p>':m===1?'<p class="task">'+t.recall+'</p>':m===2?'<p class="task">'+t.task.split('”')[0]+'”</p>':''}
@@ -1388,26 +1342,13 @@ function go(r){location.hash=r; if(route===r)render()}
 const status=id=>done(id)?'<span class="status ok">'+(Array.isArray(Q[id].ans)?'已自评':'已答对')+'</span>':db[id]?.state===-1?'<span class="status bad">待重练</span>':`<span class="status">${db[id]?.val?'有草稿':'未练习'}</span>`
 // Preserve the six saved sample slots and their legacy links.
 const issues=[[3,3,'r2','细读一个“挪”字'],[0,3,'a6','病句修改'],[1,2,'p9','江上春意与乡思'],[2,0,'b1','人物评价'],[3,1,'r7','插叙的作用'],[4,1,'z1','完整作文']]
-const drafts=db.editions??={},editionNo=i=>String(i+1).padStart(2,'0')
-function leaf(i){
- let d=drafts[i],[m,j,id,name]=issues[i],q=Q[d.id],t=texts[q.txt]
- return `<article class="leaf"><div class="between"><b>${mods[m][0]}　·　${q.name}</b><small>${esc(d.date)}　自评稿</small></div><h1>${esc(d.title)}</h1><p>${q.ask}</p>${t&&d.marks.length?'<blockquote>《'+t[0]+'》'+d.marks.slice().sort((a,b)=>a-b).map(n=>'<p>第 '+(n+1)+' 段　'+t[1][n]+'</p>').join('')+'</blockquote>':''}${d.excerpts?.length?'<blockquote>'+d.excerpts.map(esc).join('<br>')+'</blockquote>':''}<div class="wraptext">${esc(d.body)}</div>${d.first&&d.first!==d.body?'<details><summary>对照初稿</summary><p class="wraptext">'+esc(d.first)+'</p></details>':''}</article>`
-}
-function printAlbum(ids){$('print').innerHTML=ids.map(leaf).join('');window.print()}
+const editionNo=i=>String(i+1).padStart(2,'0')
 function evidence(){
  let a=rec().mark||[],t=texts[current().txt],picked=selectedText(rec(),t)
  return picked.map(s=>'<p>'+esc(s)+'</p>').join('')+(a.length?a.slice().sort((a,b)=>a-b).map(n=>'<details><summary>第 '+(n+1)+' 段　'+t[1][n].slice(0,13)+'…</summary>'+t[1][n]+'</details>').join(''):picked.length?'':'点选原文短句，把依据带到这里。')
 }
-const revisit=[
- ['父亲总把伞往我这边偏。多年后，女儿在伞下睡着了，我把伞柄朝她那边轻轻转了半圈。','把“转了半圈”换成“撑着伞”少了什么？','写清伞的方向改变了，联系父亲当年的动作，再解释“我”如何把关心传给女儿。'],
- ['读了这封回信，让小林终于鼓起了勇气。','改一处使句子通顺，并说明理由。','可以删去“让”，让小林作主语。也可以删去“读了”，让这封回信作主语。'],
- ['《天净沙·秋思》写过“枯藤老树昏鸦”，又写“小桥流水人家”。','同样是眼前景，这一处“人家”为什么让漂泊更难熬？','从“人家”想到有人安居的温暖，再与游子远在天涯的孤独相对照。'],
- ['有人说，悟空推倒人参果树，可见他遇事只会惹祸。','用后来的一件事补充这个判断，并解释理由。','可写悟空四处求医、请来观音救活果树，说明他虽然冲动，也肯承担后果。'],
- ['我把旧车铃装在新车上。小时候，每逢巷口响起两声清脆的铃，我就知道爷爷接我来了。现在，我也在女儿的校门口按两下。','删去中间一句，结尾会失去什么？','说明旧铃声曾带来被接送的安心，回忆让结尾的两声铃成为亲情的延续。'],
- ['“拿到那封信时，我很激动。”','不用情绪词，写两句让人看得见的动作。','找出自己的两个动作。它们有没有先后变化？例如手指在封口处滑了两次，最后用指甲一点一点挑开胶边。']
-]
 function about(year){return title('考试范围与资料来源')+`<div class="stack refs"><div class="box"><h2>本次考试</h2><p>2027 年 1 月 11 日（周一）08:00–10:00，满分 100 分。范围、分值和考试形式依据学校《重要-初一期末考试说明及复习建议》第 1–3 页。校内复习资料仅供自用。</p>${mods.map(([n,s,,,,desc])=>'<b>'+n+'　'+s+'</b><p>'+desc+'</p>').join('')}</div>
-<div class="box"><h2>教材、课标与真题</h2><p>按统编七上编排关联课后补白、阅读综合实践、整本书阅读与写作。下列链接需要联网，练习可离线完成。</p>${ext(urls.std,'教育部《义务教育语文课程标准（2022 年版）》第四学段')}${ext(urls.pep,'人民教育出版社　统编初中语文教材修订说明（七年级）')}<p>引用题号指考法来源，不代表本次预测。专项的三篇记叙文、作文题和自评要点为本站练习设计。未收录学校内部原卷。</p></div>${pastPapers(year)}<div class="box"><h2>学习记录</h2><p>集中冲刺包含 24 组方法与例题、121 次笔答和 5 次修改答案。作文两题任选一题。对照阅读看过分析就会记录，判断型例题选对后记录。选练不计入主线，做错或用过提示的选练可在复习本里查看。简答、写作和修改答案需要自评。</p><p>草稿、自评、段落标记与练习进度保存在当前浏览器。切换设备、移动文件或清理浏览器可能导致记录无法读取。请及时导出重要作文。演练自评不等于教师评分。</p></div></div>`}
+<div class="box"><h2>教材、课标与真题</h2><p>按统编七上编排关联课后补白、阅读综合实践、整本书阅读与写作。下列链接需要联网，练习可离线完成。</p>${ext(urls.std,'教育部《义务教育语文课程标准（2022 年版）》第四学段')}${ext(urls.pep,'人民教育出版社　统编初中语文教材修订说明（七年级）')}<p>引用题号指考法来源，不代表本次预测。专项的三篇记叙文、作文题和自评要点为本站练习设计。未收录学校内部原卷。</p></div>${pastPapers(year)}<div class="box"><h2>学习记录</h2><p>集中冲刺包含 24 组方法与例题、121 次笔答和 5 次修改答案。作文两题任选一题。对照阅读看过分析就会记录，判断型例题选对后记录。选练不计入主线。展开对应考点可以回看原题和自己的答案。简答、写作和修改答案需要自评。</p><p>草稿、自评、段落标记与练习进度保存在当前浏览器。切换设备、移动文件或清理浏览器可能导致记录无法读取。请及时导出重要作文。演练自评不等于教师评分。</p></div></div>`}
 function download(){let data=all.filter(id=>db[id]).map(id=>{let v=db[id];return Q[id].name+'　'+(done(id)?(Array.isArray(Q[id].ans)?'已自评':'已答对'):v.state===-1?'待重练':'草稿')+'\n'+(v.title||'')+'\n'+(v.plan||'')+'\n'+(v.val||v.last||'')}).join('\n\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['西城书房  语文复习记录\n\n'+(data||'尚未作答')+printShots()+lessonExport()+lessonIDs.map(i=>journal[i]?.lab?.text?'\n\n'+course[i].name+'\n'+journal[i].lab.text+'\n'+(journal[i].lab.rule||''):'').join('')+Object.values(db.independent||{}).filter(v=>v?.text||v?.revision||v?.note).map(v=>'\n\n历史作答 '+(v.no||'')+'\n'+(v.text||'')+'\n'+(v.note||'')+'\n'+(v.revision||'')).join('')],{type:'text/plain;charset=utf-8'}));a.download='语文复习记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 const kind=q=>fullEssay(q)?'写作':q.m===4?'短练自评':q.opt?'单选':Array.isArray(q.ans)?'简答自评':'填空'
 function session(){try{sessionStorage.setItem(key,JSON.stringify({origin,queue}))}catch(e){}}
@@ -1480,8 +1421,8 @@ ${z?clips():''}${z?`<label>作文题目<input class="field" id="subject" ${id===
 ${opt?opt.map((s,i)=>`<button class="pick ${ansv===s?'chosen':''} ${reveal&&i===ans?'right':''}" onclick="select(${i})" ${reveal?'disabled':''}><b>${'ABCD'[i]}</b>${s}</button>`).join(''):sub?`<textarea id="entry" aria-label="我的回答" class="${z?'essay':''}" ${locked} oninput="update('val',this.value);${z?'wordCount()':''}" placeholder="${z?'在这里写正文，修改时会保存草稿。':'先写下自己的答案，再核对要点。'}">${esc(ansv)}</textarea>`:`<input id="entry" class="field" ${locked} value="${esc(ansv)}" oninput="update('val',this.value)" placeholder="填写答案，标点可省略" aria-label="我的回答">`}
 ${z?'<small id="words"></small>':''}
 <div id="warn" class="bad" role="alert"></div>
-${reveal?`<div class="answer" id="fb"><strong class="responseMark ${sub||done(id)?'ok':'bad'}">${sub?'逐项核对，点「摘原话」找出自己答到这一点的句子':done(id)?'回答正确':'已加入复习本'}</strong>${sub?rubrics(q).map((s,i)=>`<p>${s}</p>${quoteField(i,'q','entry',v.quotes?.[i])}`).join(''):`<p>参考答案　<b>${opt?'ABCD'[ans]+'　'+opt[ans]:ans}</b></p>`}${traceAnswer(q,v)}<p><b>${sub?'参考思路':'解析'}</b>　${q.why}</p>${challenge(q,v)}${postMethod(q)}${v.firstDraft&&v.firstDraft!==v.val?'<details><summary>对照最初的首答</summary><div class="wraptext">'+esc(v.firstDraft)+'</div></details>':''}${v.last&&v.last!==v.firstDraft?'<details><summary>上次的作答</summary><div class="wraptext">'+esc(v.last)+'</div></details>':''}</div>${sub?`<div class="row flex push">${button('还要练','rate(-1)')}${button('自评通过 '+I('Check'),'rate(1)','btn primary')}<small id="rate">${v.rated?(v.state===1?(drafts[issueOf(id)]?.body===v.val?'已保存到练笔记录':'已自评'):'已加入复习本'):'请自评后继续'}</small></div>`:''}`:button((sub?'核对要点':'提交答案')+' '+arr,'submitQ()','btn primary push')}
-${sprintMode()?rushAnswerNav(reveal,q):`<div class="between flex line">${reveal?button(z?'修改作文':'重新作答','retry()','link'):pos>0?button('上一题','step(-1)','link'):'<small>先独立作答</small>'}${(!reveal&&(pos===queue.length-1||z))?'':button(pos===queue.length-1||z?(qTop()==='review'?'回到复习本':'完成并返回'):'下一题 '+chev,"step(1)",'btn')}</div>`}
+${reveal?`<div class="answer" id="fb"><strong class="responseMark ${sub||done(id)?'ok':'bad'}">${sub?'逐项核对，点「摘原话」找出自己答到这一点的句子':done(id)?'回答正确':'回答有误，请对照解析'}</strong>${sub?rubrics(q).map((s,i)=>`<p>${s}</p>${quoteField(i,'q','entry',v.quotes?.[i])}`).join(''):`<p>参考答案　<b>${opt?'ABCD'[ans]+'　'+opt[ans]:ans}</b></p>`}${traceAnswer(q,v)}<p><b>${sub?'参考思路':'解析'}</b>　${q.why}</p>${challenge(q,v)}${postMethod(q)}${v.firstDraft&&v.firstDraft!==v.val?'<details><summary>对照最初的首答</summary><div class="wraptext">'+esc(v.firstDraft)+'</div></details>':''}${v.last&&v.last!==v.firstDraft?'<details><summary>上次的作答</summary><div class="wraptext">'+esc(v.last)+'</div></details>':''}</div>${sub?`<div class="row flex push">${button('还要练','rate(-1)')}${button('自评通过 '+I('Check'),'rate(1)','btn primary')}<small id="rate">${v.rated?(v.state===1?'已自评':'已标记为待重练'):'请自评后继续'}</small></div>`:''}`:button((sub?'核对要点':'提交答案')+' '+arr,'submitQ()','btn primary push')}
+${sprintMode()?rushAnswerNav(reveal,q):`<div class="between flex line">${reveal?button(z?'修改作文':'重新作答','retry()','link'):pos>0?button('上一题','step(-1)','link'):'<small>先独立作答</small>'}${(!reveal&&(pos===queue.length-1||z))?'':button(pos===queue.length-1||z?'完成并返回':'下一题 '+chev,"step(1)",'btn')}</div>`}
 </section></div></div>`
 }
 function redraw(){app.innerHTML=(sprintMode()?runStatus():'')+quiz();if(fullEssay(current()))wordCount()}
@@ -1490,19 +1431,19 @@ function submitQ(){let q=current(),v=rec();if(!norm(v.val||''))return $('warn').
  if(fullEssay(q)){v.title=$('subject').value.trim();if(q.id==='z2'&&!/^藏在.+里的春天$/.test(v.title.replace(/[《》_＿\s]/g,'')))return $('warn').textContent='请把“藏在____里的春天”补成完整题目。';if(!v.title)return $('warn').textContent='请先写好题目。'}
  if(!Array.isArray(q.ans))v.state=(q.opt?v.val===q.opt[q.ans]:norm(v.val)===norm(q.ans))?1:-1
  if(!v.firstDraft){v.firstAt=Date.now();v.firstGuided=!!v.guided;if(!Array.isArray(q.ans))v.firstOK=v.state===1}
- v.firstDraft??=v.val;v.show=true;paperFX(done(q.id)?'stamp':'turn');save();header(qTop());redraw();$('fb').scrollIntoView({block:'nearest'})}
+ v.firstDraft??=v.val;v.show=true;paperFX(done(q.id)?'stamp':'turn');save();header();redraw();$('fb').scrollIntoView({block:'nearest'})}
 const rubrics=q=>fullEssay(q)?q.ans.slice(0,-1):q.ans
 function rate(n){let v=rec();if(n===1&&fullEssay(current())&&(words(v.val)<500||words(v.val)>800))return $('rate').textContent='请先将正文改至 500–800 字。'
  let err=quoteProblem(v,v.val,rubrics(current()).map(()=>true))
  if(n===1&&(thin(v.val,6)||err))return $('rate').textContent=err||'请修改重复或过短的回答。'
  v.state=n;v.rated=true;v.checkedAt=Date.now()
- if(n===1){recordWork();paperFX('stamp')}
+ if(n===1)paperFX('stamp')
  if(sprintMode()){
   $('progression').hidden=false
   $('progression').innerHTML=button(rushNextText()+' '+arr,'advanceRush()','btn primary')
   syncBar()
  }
- save();$('rate').textContent=n===1?(issueOf(current().id)>=0?'已保存到练笔记录':'已自评'):'已加入复习本';header(qTop())
+ save();$('rate').textContent=n===1?'已自评':'已标记为待重练';header()
 }
 function retry(){let v=rec();v.last=v.val;v.quotes=[];if(!Array.isArray(current().ans))v.val='';v.check={};v.rated=false;v.show=false;if(v.state===1)v.state=0;save();redraw();$('entry')?.focus()}
 function step(n){if(n>0&&rec().show&&Array.isArray(current().ans)&&!rec().rated){$('rate').textContent='请先选择“还要练”或“自评通过”。';$('rate').scrollIntoView({block:'center'});return}
@@ -1745,29 +1686,6 @@ function enableFoley(b){db.foley=!db.foley;save();b.setAttribute('aria-pressed',
 function fxSwitch(){return `<button class="fxSwitch" aria-label="翻页与答题音效" aria-pressed="${!!db.foley}" onclick="enableFoley(this)">${db.foley?'音效开':'音效关'}</button>`}
 
 
-// Let the editor pick a section without creating a second progress record.
-
-function albumBlock(i){
- let ids=Object.keys(drafts).map(Number)
- if(!ids.length)return ''
- let o=ids.includes(i)?i:ids.at(-1)
- return `<details class="box games push" id="album" ${i!=null?'open':''}><summary>${I("BookOpen",21)}我的练笔记录　·　${ids.length} / 6</summary>
- <div class="between flex push"><span class="tip">这里收录六项代表性练笔的自评稿，可查看修改前后的内容。</span>${button('打印练笔记录','printAlbum('+JSON.stringify(ids)+')','link')}</div>
- <div id="folioReader">${issuePage(o)}</div></details>`
-}
-function issuePage(k){
- let ids=Object.keys(drafts).map(Number),at=ids.indexOf(k),m=issues[k][0],older=db.previousDrafts?.[k]||[]
- return `<div class="spread">
- <div class="between flex pageTurn">${ids.length>1?button('‹ 上一篇','turnIssue('+ids[(at+ids.length-1)%ids.length]+')','link'):'<small>自评稿</small>'}<b>${at+1} / ${ids.length}</b>${ids.length>1?button('下一篇 ›','turnIssue('+ids[(at+1)%ids.length]+')','link'):''}</div>
- ${leaf(k)}<div class="brickpad">${button('修改答案',"launch(['"+drafts[k].id+"'],'review/album/"+k+"')",'link')}
- ${older.map(old=>'<details class="think"><summary>旧稿 · '+esc(old.title)+'　'+esc(old.date)+'</summary><p class="wraptext">'+esc(old.body)+'</p></details>').join('')}</div></div>`
-}
-function turnIssue(k){
- paperFX('turn');$('folioReader').innerHTML=issuePage(k)
- route='review/album/'+k
- try{history.replaceState(null,'','#'+route)}catch{}
- let b=$('folioReader').querySelector('.pageTurn .link:last-child');if(b)b.focus({preventScroll:true})
-}
 // Excerpts are always taken from the student's own response. They never assign a grade.
 function snipChoices(text){
  return [...new Set(String(text).split(/[\n，。！？、；：,!?;：…]+/).map(s=>s.trim()).filter(s=>norm(s).length>=2))]
@@ -1857,11 +1775,6 @@ function spliceText(on){
  sw.textContent=on?'放回原段':'暂时隐藏';sw.setAttribute('aria-pressed',on);paperFX('turn')
 }
 
-function coverLine(){
- if(!log.cover||!log.cover.text)return ''
- return `<div class="myCoverLine"><b>我的摘句　／　${esc(log.cover.name)}</b><p>${esc(log.cover.text)}</p><button onclick="delete log.cover;save();render()">移除摘句</button></div>`
-}
-
 function readerButtons(t,v){
  return t[1].map((p,i)=>`<div class="pblock"><sup>${i+1}</sup>${clipsOf(p).map((s,j)=>`<button class="phrase ${v.phrases?.includes(i+'-'+j)?'marked':''}" aria-pressed="${!!v.phrases?.includes(i+'-'+j)}" onclick="selectPhrase(${i},${j},this)">${s}</button>`).join('')}
  ${v.mark?.includes(i)?button('已标整段 · 取消','mark('+i+',this);this.remove()','link'):''}</div>`).join('')
@@ -1941,7 +1854,7 @@ function inOrderFrom(it,items=sequence){
 function rushState(){
  let at=lessonAt(runPrefs.at||'')
  let next=inOrderFrom(at||sequence.find(it=>!stepDone(it)&&isDraft(it)))
- return {at,next,completed:whole.filter(unitDone).length,last:!next,unstable:bad().length}
+ return {at,next,completed:whole.filter(unitDone).length,last:!next}
 }
 function beginStep(it){
  if(!it)return go('home')
@@ -1973,7 +1886,7 @@ function nextUnit(){
 function rushNextText(){
  const here=lessonAt(),n=inOrderFrom(here)
  if(here&&!sequence.includes(here))return '返回本考点'
- if(!n)return '查看复习小结'
+ if(!n)return '返回首页'
  if(!here||n.m!==here.m)return '进入'+mods[n.m][0]
  if(here.i!==n.i)return '下一考点 · '+topics[n.i].label
  if(n.type==='audit')return '试改一份答案'
@@ -2076,11 +1989,8 @@ Object.assign(icons,{
  Panel:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
  Award:'<circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 8 6-3 6 3-2-8M9 9l2 2 4-4"/>',
 })
-function header(active){
- if(active==='module')active='home'
- let n=bad().length
- $('head').innerHTML=`<div class="wrap between"><button class="brand" onclick="go('home')">${airLogo}语文备考站</button>
- <nav class="nav" aria-label="主导航">${nav.map(([r,t],j)=>`<button class="${active===r?'sel':''}" ${active===r?'aria-current="page"':''} onclick="go('${r}')">${I(['Rocket','Note'][j],20)}${t}${r==='review'&&n?'<sup>'+n+'</sup>':''}</button>`).join('')}</nav>
+function header(){
+ $('head').innerHTML=`<div class="wrap between"><button class="brand" aria-label="语文备考站，返回首页" onclick="go('home')">${airLogo}语文备考站</button>
  ${button(I('Drive',18)+(local?'进度保存在本机':'仅本次有效'),"go('backup')",'save row'+(local?'':' bad'))}</div>`
 }
 function deskCards(chosen){
@@ -2143,7 +2053,7 @@ function directory(m,selected){
  <aside class="box deskFacts"><div class="between flex"><h2>${I("Target",21)} 考查范围</h2><span class="scopeMark">${mods[m][1]}</span></div>
  <p>${mods[m][5]}</p>
  <div class="deskStats" id="deskStats">${totals(block)}</div>
- <small>${m===4?'作文按考试要求二选一，写一篇计一次笔答。':'笔答提交并完成核对后计入已练，错题保留在复习本。'}</small>
+ <small>${m===4?'作文按考试要求二选一，写一篇计一次笔答。':'笔答核对后计入已练。点开原题可查看答案或重答。'}</small>
 
  </aside>${unitRows(m,selected)}</div>
  </section>`
@@ -2245,11 +2155,11 @@ const planeScene=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 300" 
 </g></svg>
 `
 function leadView(st){
- const {next,last,completed,unstable}=st
+ const {next,last}=st
  const resume=!!(runPrefs.at||sequence.some(stepDone)||next&&isDraft(next))
  let title=last?'五个板块已练完':'语文集中<em>冲刺<svg viewBox="0 0 130 15" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11Q56 -3 126 7Q129 10 124 12Q68 7 5 15Z" fill="#ffcd34"/></svg></em>'
- let desc=last?(unstable?'还有 '+unstable+' 处需要订正或重练。':'全部考点都已练完。可以在复习本里回看自己的答案和笔记。'):resume?'接着学'+ '　'+mods[next.m][0]+' · '+topics[next.i].label:'先读例题，学会怎么想，再换一份材料自己写。'
- let action=!last?button((resume?'接着复习':'开始完整复习')+' '+arr,'advanceRush()','btn primary'):unstable?goB('去订正 '+arr,'review','btn primary'):goB('查看复习本 '+arr,'review','btn primary')
+ let desc=last?'24 个考点已全部练完。展开下方目录，可以回看方法和作答，也可以重新练习。':resume?'接着学'+ '　'+mods[next.m][0]+' · '+topics[next.i].label:'先读例题，学会怎么想，再换一份材料自己写。'
+ let action=!last?button((resume?'接着复习':'开始完整复习')+' '+arr,'advanceRush()','btn primary'):button('查看复习目录 '+arr,"$('catalog').scrollIntoView({block:'start'})",'btn primary')
  return `<section id="fullLead"><div class="sky">
  ${planeScene}
  <div class="takeoff">
@@ -2268,7 +2178,6 @@ function cover(chosen,selected=''){
 }
 
 
-const issueOf=id=>id==='z2'?5:issues.findIndex(t=>t[2]===id)
 function launch(ids,back){
  if(!ids.length)return go(back)
  origin=back;queue=ids;pos=0;session();go('q/'+queue[0])
@@ -2278,76 +2187,31 @@ function continueLesson(i){
  const u=whole.find(u=>entryLessons[u.i]===i),written=u.items.filter(it=>it.type==='q')
  beginStep(written.find(it=>!stepDone(it))||written[0])
 }
-function recordWork(){
- let q=current(),v=rec(),i=issueOf(q.id)
- if(i<0||!v.rated||!done(q.id))return
- let prev=drafts[i]||{}
- let entry={...prev,id:q.id,body:v.val,title:v.title||q.name,marks:[...(v.mark||[])],excerpts:q.txt?selectedText(v,texts[q.txt]):[],first:v.firstDraft||v.last||'',date:new Date().toLocaleDateString('zh-CN')}
- if(prev.body&&prev.body!==v.val){
- let versions=db.previousDrafts??={}
- ;(versions[i]??=[]).push({body:prev.body,title:prev.title,date:prev.date})
- }
- drafts[i]=entry
-}
-function studyLog(i){
- let t=course[i],v=journal[i],l=v?.lab
- if(!l?.text&&!l?.rule&&!v?.opened&&!v?.answer&&!t.ids.some(k=>db[k]?.firstDraft))return ''
- return `<details class="think"><summary>${t.name}　·　${v?.opened?'已读分析':l?.text?'有草稿':'已练相关题目'}</summary>
- <div class="brickpad">${l?.first?'<b>'+(l.aided?'借助提示':'自行尝试')+'</b><p class="wraptext">'+esc(l.first)+'</p>':''}
- ${l?.text&&l.text!==l.first?'<b>最近的想法</b><p class="wraptext">'+esc(l.text)+'</p>':''}
- ${l?.rule?'<p class="note">'+esc(l.rule)+'</p>':''}
- ${t.ids.some(k=>db[k]?.guided)?'<small>专项用过提示</small>':''}
- ${goB('回到方法课',v?.opened?'demo/'+i:'learn/'+i,'link')}</div></details>`
-}
-function reviewPage(section,index){
- let ids=bad(),g=needs(),tasks=ids.length
- let old=lessonIDs.filter(i=>journal[i]?.answer||journal[i]?.pick||journal[i]?.rewrite)
- let extras=Object.keys(drafts).filter(i=>drafts[i].review)
- return `<div class="narrow"><div class="between flex hubTitle"><h1>复习本</h1><small>待处理　${tasks} 项</small></div>
- <section class="box${tasks?"":" checkIn"}"><h2>${tasks?'错题订正':'暂无待处理的作答'}</h2>
- ${!tasks?'<p class="tip push">答错的题和标记为“还要练”的笔答会出现在这里。</p>':''}
- ${ids.map(id=>button('<b class="grow">'+Q[id].name+'</b><span class="status">重练</span>'+chev,"launch(['"+id+"'],'review')",'item')).join('')}
- </section>
- ${g.length?`<details class="box games push"><summary>可再练的选做题　${g.length} 项</summary>${g.map(t=>goB('<b class="grow">'+t.name+'</b><span class="status">'+'选练'+'</span>'+chev,playLink(t),'item')).join('')}</details>`:''}
- <details class="box games push"><summary>${I("Heartbeat",21)}学习记录　·　已练完 ${whole.filter(unitDone).length} / 24 个考点</summary>
- <p class="tip push">客观题首答正确 ${all.filter(k=>db[k]?.firstOK===true).length} / ${all.filter(k=>typeof db[k]?.firstOK==='boolean').length}　·　简答与作文自评完成 ${all.filter(k=>Array.isArray(Q[k].ans)&&done(k)).length} 项　·　选练完成 ${levels.filter(passed).length} / 24</p>
- ${lessonIDs.map(studyLog).join('')}</details>
- ${coverLine()}${albumBlock(section==='album'?index??-1:null)}
- ${old.length||extras.length?`<details class="box games push" ${section==='archive'?'open':''}><summary>${I("Note",21)}改版前的换题和加练</summary>
- ${old.map(i=>{let v=journal[i];return '<details class="think"><summary>'+course[i].name+'</summary><p>'+course[i].passage+'</p><p>'+course[i].test+'</p><p class="wraptext">'+esc([v.pick,v.answer,v.rewrite].filter(Boolean).join('\n'))+'</p></details>'}).join('')}
- ${extras.map(i=>'<details class="think"><summary>'+issues[i][3]+'</summary><p>'+revisit[i][0]+'</p><p>'+revisit[i][1]+'</p><p class="wraptext">'+esc(drafts[i].review)+'</p></details>').join('')}</details>`:''}
- </div>`
-}
 function pastPapers(year){
  return `<details class="box games" id="papers" ${year!=null?'open':''}><summary>${I("Search",21)}西城真题与考法　·　2024 / 2025</summary>
  <p class="tip push">原卷链接需要联网。站内练习为改编或自编，题号仅说明考法来源。</p>
  ${[25,24].map(y=>`<details class="think" ${year===y?'open':''}><summary>20${y} 年 1 月</summary><div class="brickpad">${ext(urls[y],'查看原卷 PDF')}
  ${traces.filter(t=>t[0]===y).map(([_,no,name,desc])=>`<p><b>第 ${no} 题　${name}</b><br>${desc}</p>`).join('')}</div></details>`).join('')}</details>`
 }
-function qTop(){return sprintMode()?'home':origin.startsWith('review')?'review':'module'}
 function normalize(r){
  let [p,x,y]=r.split('/'),n=+x
  if(p==='plan'||p==='day')return 'home'
  if(p==='focus'&&topics[n]&&!y)return 'focus/'+n+'/run'
  if((p==='learn'||p==='demo')&&/^\d+$/.test(y))return p+'/'+x
  if(p==='methods')return 'module/3'
- if(p==='press')return x==='review'?'review':mods[n]?suite(n):'module'
+ if(p==='press')return mods[n]?suite(n):'home'
  if(p==='warm'&&issues[n])return playLink(stages[issues[n][0]][issues[n][1]])
  if(p==='past')return 'about/past/'+(x==='24'?24:25)
  if(p==='records'&&x==='past')return 'about/past'+(['24','25'].includes(y)?'/'+y:'')
- if(['records','mock','test'].includes(p))return 'home'
- if(p==='letter')return 'home'
- if(p==='errors')return 'review'
- if(p==='album'||p==='issue')return 'review/album'+(issues[n]?'/'+n:'')
- if(p==='follow')return drafts[n]?.review?'review/archive':'review/album'
- if(p==='apply'&&course[n])return journal[n]?.pick||journal[n]?.answer?'review/archive':'module/'+course[n].m
+ if(['records','mock','test','review','errors','album','issue','follow','letter'].includes(p))return 'home'
+ if(p==='apply'&&course[n])return 'module/'+course[n].m
  return r
 }
 function render(){
  let hash=location.hash.slice(1)||'home'
  route=normalize(hash)
  if(hash!==route){try{history.replaceState(null,'','#'+route)}catch{}}
- let [p,x,y]=route.split('/'),n=Number(x),active='module',html=''
+ let [p,x,y]=route.split('/'),n=Number(x),html=''
  if(p!=='play')hold=''
  if(sprintMode()&&lessonAt()&&sequence.includes(lessonAt())&&runPrefs.at!==route){runPrefs.at=route;save()}
  if(p==='q'&&Object.hasOwn(Q,x)){
@@ -2359,8 +2223,7 @@ function render(){
    session()
   }
   pos=queue.indexOf(x)
-  if(origin==='review'&&rec().show&&rec().state===-1)retry()
-  header(qTop());redraw();scrollTo(0,0);return
+  header();redraw();scrollTo(0,0);return
  }
  if(p==='module')html=cover(mods[n]?n:3,y)
  else if(p==='focus'&&topics[n]&&lessonAt())html=focusPage(n)
@@ -2369,11 +2232,10 @@ function render(){
 
  else if(p==='learn'&&course[n])html=discover(n)
  else if(p==='demo'&&course[n])html=demo(n)
- else if(p==='review'){active='review';html=reviewPage(x,issues[+y]?+y:null)}
- else if(p==='backup'||p==='about'){active='';html=p==='backup'?oldPage():about(x==='past'?Number(y)||0:null)}
- else{active='home';html=cover()}
- if(sprintMode()&&['learn','demo','play','audit','focus'].includes(p)){active='home';html=runStatus()+html}
- header(active);app.innerHTML=html;scrollTo(0,0)
+ else if(p==='backup'||p==='about'){html=p==='backup'?oldPage():about(x==='past'?Number(y)||0:null)}
+ else{html=cover()}
+ if(sprintMode()&&['learn','demo','play','audit','focus'].includes(p)){html=runStatus()+html}
+ header();app.innerHTML=html;scrollTo(0,0)
  if(p==='module'&&/^(unit|work)[0-9]+$/.test(y))$(y)?.scrollIntoView({block:'start'})
  else if(p==='module'&&y==='game')app.querySelector('.unit[open]')?.scrollIntoView({block:'start'})
  else if(p==='module'){
@@ -2381,10 +2243,8 @@ function render(){
  window.scrollTo(0,scrollY+$('catalog').getBoundingClientRect().top-spacing)
  menuOffset=null
 }
- if(p==='review'&&x==='album')$('album')?.scrollIntoView({block:'start'})
  if(p==='about'&&x==='past')$('papers')?.scrollIntoView({block:'start'})
 }
-window.addEventListener('afterprint',()=>$('print').innerHTML='')
 window.onhashchange=render;render()
 </script><!-- Icons: Lucide
 ISC License
